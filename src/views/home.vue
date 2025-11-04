@@ -1,8 +1,7 @@
 <template>
     <div class="wrapper">
         <v-header />
-        <v-sidebar />
-        <div class="content-box" :class="{ 'content-collapse': sidebar.collapse }">
+        <div class="content-box">
             <v-tabs></v-tabs>
             <div class="content">
                 <router-view v-slot="{ Component }">
@@ -17,13 +16,10 @@
     </div>
 </template>
 <script setup lang="ts">
-import { useSidebarStore } from '@/store/sidebar';
 import { useTabsStore } from '@/store/tabs';
 import vHeader from '@/components/header.vue';
-import vSidebar from '@/components/sidebar.vue';
 import vTabs from '@/components/tabs.vue';
 
-const sidebar = useSidebarStore();
 const tabs = useTabsStore();
 </script>
 
@@ -34,13 +30,11 @@ const tabs = useTabsStore();
 }
 .content-box {
     position: absolute;
-    left: 250px;
+    left: 0;
     right: 0;
     top: 70px;
     bottom: 0;
     padding-bottom: 30px;
-    -webkit-transition: left 0.3s ease-in-out;
-    transition: left 0.3s ease-in-out;
     background: #eef0fc;
     overflow: hidden;
 }
@@ -57,7 +51,5 @@ const tabs = useTabsStore();
     width: 0;
 }
 
-.content-collapse {
-    left: 65px;
-}
+
 </style>
